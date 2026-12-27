@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mello Bytes is a compact AI desktop companion for Windows. It remembers your tasks and notes, checks in on your progress, and helps you get things done.">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Mello Bytes — A quiet companion for getting things done</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Mello Bytes, back to top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Mello Bytes</span>
+      </a>
+
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">
+        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a href="#preview">Product</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a class="nav-download" href="downloads/Mello-Bytes-Setup.exe" download>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 18h14"/></svg>
+          Download
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. Hero -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="label reveal">Windows desktop companion</p>
+          <h1 class="hero-title reveal" data-delay="60">A small companion<br>that keeps you moving.</h1>
+          <p class="hero-text reveal" data-delay="120">
+            Bytes lives on your desktop, remembers your tasks and notes, checks in on your progress, and helps you take the next small step.
+          </p>
+          <div class="hero-actions reveal" data-delay="180">
+            <a class="button button-primary" href="downloads/Mello-Bytes-Setup.exe" download id="heroDownload">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 18h14"/></svg>
+              Download for Windows
+            </a>
+            <a class="button button-quiet" href="#preview">Explore the app</a>
+          </div>
+          <p class="hero-footnote reveal" data-delay="220">Windows &middot; .exe installer &middot; No account required</p>
+        </div>
+
+        <div class="hero-figure reveal" data-delay="140">
+          <button class="bot" type="button" data-bytes data-role="hero" id="characterButton" aria-label="Bytes, click to change expression">
+            <span class="ear l"></span><span class="ear r"></span>
+            <span class="pod l"></span><span class="pod r"></span>
+            <span class="head">
+              <span class="screen">
+                <span class="face">
+                  <span class="eye l"></span><span class="eye r"></span>
+                  <span class="mouth"></span>
+                </span>
+              </span>
+            </span>
+          </button>
+          <p class="character-note" id="characterNote" aria-live="polite">Click Bytes</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive desktop application preview (fictional sample content) -->
+    <section class="section section-preview" id="preview">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="label">The desktop application</p>
+          <h2>A compact window, right where you work.</h2>
+          <p>Move it, hide it, or open a tab when you need it. Reminders keep running in the background.</p>
+        </div>
+
+        <div class="preview-shell reveal" data-delay="80">
+          <div class="desktop-scene">
+            <div class="desktop-stage">
+              <!-- Independent desktop companion, floating outside and to the LEFT of the application window -->
+              <button class="bot bytes-desktop" type="button" data-bytes data-role="preview" id="previewBytes" aria-label="Bytes, click to change expression">
+                <span class="ear l"></span><span class="ear r"></span>
+                <span class="pod l"></span><span class="pod r"></span>
+                <span class="head">
+                  <span class="screen">
+                    <span class="face">
+                      <span class="eye l"></span><span class="eye r"></span>
+                      <span class="mouth"></span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+              <div class="app-window">
+                <div class="app-titlebar">
+                  <span class="app-titlemark" aria-hidden="true"></span>
+                  <span class="app-title">Mello Bytes</span>
+                  <span class="app-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+
+                <div class="app-body">
+                  <div class="app-main">
+                    <div class="app-tabs" role="tablist" aria-label="Mello Bytes application tabs">
+                      <button class="app-tab is-active" type="button" role="tab" aria-selected="true" data-app-tab="tasks">Tasks</button>
+                      <button class="app-tab" type="button" role="tab" aria-selected="false" data-app-tab="notes">Notes</button>
+                      <button class="app-tab" type="button" role="tab" aria-selected="false" data-app-tab="chat">Chat</button>
+                    </div>
+
+                    <div class="app-panel is-active" id="app-tasks" role="tabpanel">
+                      <div class="app-panel-head">
+                        <span>Today</span>
+                        <span id="taskProgress">1 of 3 done</span>
+                      </div>
+                      <ul class="task-list">
+                        <li class="task-item is-done">
+                          <button class="task-check" type="button" aria-pressed="true" aria-label="Toggle sample task: Review lecture slides">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg>
+                          </button>
+                          <span class="task-name">Review lecture slides</span>
+                          <span class="task-due">Done</span>
+                        </li>
+                        <li class="task-item">
+                          <button class="task-check" type="button" aria-pressed="false" aria-label="Toggle sample task: Draft project outline">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg>
+                          </button>
+                          <span class="task-name">Draft project outline</span>
+                          <span class="task-due">5:00 PM</span>
+                        </li>
+                        <li class="task-item">
+                          <button class="task-check" type="button" aria-pressed="false" aria-label="Toggle sample task: Organise study notes">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg>
+                          </button>
+                          <span class="task-name">Organise study notes</span>
+                          <span class="task-due">Tomorrow</span>
+                        </li>
+                      </ul>
+                      <div class="task-progress"><span id="taskProgressBar" style="width: 33.3%"></span></div>
+                    </div>
+
+                    <div class="app-panel" id="app-notes" role="tabpanel" hidden>
+                      <div class="app-panel-head">
+                        <span>My Notes</span>
+                        <span>2 tiles</span>
+                      </div>
+                      <div class="note-grid">
+                        <div class="note-card">
+                          <b>Project ideas</b>
+                          <p>Small features that would make the companion more useful.</p>
+                          <span>Edit &middot; Delete</span>
+                        </div>
+                        <div class="note-card">
+                          <b>Study plan</b>
+                          <p>Revise one topic per day and keep a short summary.</p>
+                          <span>Edit &middot; Delete</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="app-panel" id="app-chat" role="tabpanel" hidden>
+                      <div class="chat-log" id="chatLog" aria-live="polite">
+                        <div class="chat-line chat-line-bytes">
+                          <span class="chat-author">Bytes</span>
+                          <p>Hey! What would you like to work on next?</p>
+                        </div>
+                      </div>
+                      <form class="chat-form" id="chatForm">
+                        <label class="sr-only" for="chatInput">Message Bytes</label>
+                        <input id="chatInput" type="text" placeholder="Ask Bytes..." autocomplete="off">
+                        <button class="chat-send" type="submit" aria-label="Send message">
+                          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V6m0 0-5 5m5-5 5 5"/></svg>
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="desktop-taskbar" aria-hidden="true">
+              <span class="taskbar-start"><i></i><i></i><i></i><i></i></span>
+              <span class="taskbar-app">Mello Bytes</span>
+              <span class="taskbar-clock" id="taskbarClock"></span>
+            </div>
+          </div>
+          <p class="preview-caption" id="previewCaption">Interactive demo with sample content &middot; 500 &times; 200 mini window</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How Bytes works -->
+    <section class="section section-how" id="how-it-works">
+      <div class="container how-grid">
+        <div class="how-intro reveal">
+          <p class="label">How it works</p>
+          <h2>It does not wait for you to ask.</h2>
+          <p>Most assistants sit still until you open them. Bytes follows up on its own, remembers what you reported, and adapts to your pace.</p>
+
+          <div class="mode-switch" role="tablist" aria-label="Two ways Bytes works">
+            <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="ask">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>
+              <span>When you ask</span>
+            </button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="checkin">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20a2 2 0 0 0 4 0"/></svg>
+              <span>When Bytes checks in</span>
+            </button>
+          </div>
+
+          <div class="mode-demo" id="modeDemo" aria-live="polite"></div>
+        </div>
+
+        <ol class="steps reveal" data-delay="80">
+          <li class="step">
+            <span class="step-number">01</span>
+            <div>
+              <h3>You add a task</h3>
+              <p>Give it a deadline and a time. Bytes saves it locally on your computer.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Bytes remembers</h3>
+              <p>The reminder engine watches your schedule in the background, even when the mini window is hidden.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">03</span>
+            <div>
+              <h3>It checks in</h3>
+              <p>Every two hours by default, Bytes asks how the task is going and what is making it difficult.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">04</span>
+            <div>
+              <h3>Your history is kept</h3>
+              <p>Status, reasons, difficulty and progress are stored separately from your tasks and notes.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">05</span>
+            <div>
+              <h3>It responds to you</h3>
+              <p>Bytes suggests a smaller next step, follows up again, and celebrates when you finish.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Core features -->
+    <section class="section section-features" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="label">Core features</p>
+          <h2>Everything in one quiet place.</h2>
+        </div>
+
+        <div class="feature-list">
+          <article class="feature reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>
+            </span>
+            <h3>Tasks and deadlines</h3>
+            <p>Create, edit, complete and delete tasks with due dates and due times. Unfinished work stays visible.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="60">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+            </span>
+            <h3>Notes as tiles</h3>
+            <p>Each note is its own tile you can add, edit or remove. No heavy editor in the way.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="120">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>
+            </span>
+            <h3>Reminder controls</h3>
+            <p>Adjustable check-in interval, quiet hours, snooze and deadline alerts, including notifications when the window is hidden.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M5 5h14v11H9l-4 4V5Z"/><path d="M9 10h6M9 13h4"/></svg>
+            </span>
+            <h3>Check-in history</h3>
+            <p>Progress and reasons are saved over time, so Bytes can spot recurring obstacles instead of guessing.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="60">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v12H8l-4 3V6Z"/><path d="M8 11h8M8 14h5"/></svg>
+            </span>
+            <h3>Bytes Chat</h3>
+            <p>Ask questions, or ask Bytes to show tasks, find a note, break a task down, or update your list. Changes ask for confirmation first.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="120">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3Z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+            </span>
+            <h3>Local by default</h3>
+            <p>No mandatory account. Your data stays on your PC, and your AI provider key is protected with Windows account encryption.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Privacy and AI -->
+    <section class="section section-privacy" id="privacy">
+      <div class="container">
+        <div class="privacy-header reveal">
+          <p class="label">Privacy and AI</p>
+          <h2>What stays local, and what leaves.</h2>
+        </div>
+        <div class="privacy-grid">
+          <div class="privacy-column reveal">
+            <h3>On your computer</h3>
+            <p>Tasks, notes and check-in history are stored locally. The reminder engine, task operations and notifications work without an internet connection or an AI provider.</p>
+            <p>Your Groq API key is protected using Windows account encryption. Bytes does not require an account of its own.</p>
+          </div>
+          <div class="privacy-column reveal" data-delay="80">
+            <h3>When you use AI</h3>
+            <p>Bytes Chat and progress analysis use Groq. Your message and the relevant saved context are sent to the provider, so they leave your computer.</p>
+            <p>The request asks the provider not to store them, though that request alone is not a guarantee of deletion or anonymity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Download -->
+    <section class="section section-download" id="download">
+      <div class="container download-inner reveal">
+        <button class="bot download-character" type="button" data-bytes data-role="download" id="downloadBytes" aria-label="Bytes, click to change expression">
+          <span class="ear l"></span><span class="ear r"></span>
+          <span class="pod l"></span><span class="pod r"></span>
+          <span class="head">
+            <span class="screen">
+              <span class="face">
+                <span class="eye l"></span><span class="eye r"></span>
+                <span class="mouth"></span>
+              </span>
+            </span>
+          </span>
+        </button>
+        <p class="label">Get Mello Bytes</p>
+        <h2>Ready when you are.</h2>
+        <p>Download the Windows installer or the portable .zip, and let Bytes keep track of the small things with you.</p>
+        <div class="download-actions">
+          <a class="button button-primary button-large" href="downloads/Mello-Bytes-Setup.exe" download id="bottomDownload">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 18h14"/></svg>
+            Download Mello Bytes
+          </a>
+          <a class="button button-quiet button-large" href="downloads/Mello-Bytes-Windows.zip" download id="zipDownload">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M11 10v10M7 7h2"/></svg>
+            Download .zip (portable)
+          </a>
+        </div>
+        <p class="download-meta" id="downloadMeta">Windows &middot; Mello-Bytes-Setup.exe (1.6 MB) &middot; Mello-Bytes-Windows.zip (1.3 MB)</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Mello Bytes</span>
+      <div class="footer-links">
+        <a href="#preview">Product</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="downloads/Mello-Bytes-Setup.exe" download>Download .exe</a>
+        <a href="downloads/Mello-Bytes-Windows.zip" download>Download .zip</a>
+      </div>
+      <p class="footer-note">More than a chatbot. More than a reminder app.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
